@@ -6,5 +6,6 @@
     "schedule:weekly",
     ":maintainLockFilesWeekly"
   ],
-  "timezone": "Europe/Rome"
+  "timezone": "Europe/Rome",
+  "dependencyDashboardApproval": false
 }
