@@ -49,23 +49,96 @@ test('English page is translated in static HTML and the lightbox works with keyb
   await expect(dialog).not.toHaveAttribute('open', '');
 });
 
-test('analytics stays unloaded until consent', async ({ page }) => {
+const consentKey = 'mmt-cookie-consent';
+const consentVersion = '2026-12-21';
+const googleHosts = /^https:\/\/(www\.googletagmanager\.com|([^/]+\.)?google-analytics\.com)\//;
+const cloudflareHosts = /^https:\/\/(static\.)?cloudflareinsights\.com\//;
+
+// Answers every analytics request locally and records it, so tests never send real data.
+async function stubAnalytics(page) {
+  const requests = { google: [], cloudflare: [] };
+  await page.route(googleHosts, (route) => {
+    requests.google.push(route.request().url());
+    return route.fulfill({ contentType: 'text/javascript', body: '' });
+  });
+  await page.route(cloudflareHosts, (route) => {
+    requests.cloudflare.push(route.request().url());
+    return route.fulfill({ contentType: 'text/javascript', headers: { 'access-control-allow-origin': '*' }, body: '' });
+  });
+  return requests;
+}
+
+const storedConsent = (page) => page.evaluate((key) => JSON.parse(localStorage.getItem(key)), consentKey);
+const gaCookies = async (page) => (await page.context().cookies()).filter(({ name }) => name.startsWith('_ga'));
+const banner = (page) => page.locator('[data-cookie-banner]');
+
+async function addGaCookies(page) {
+  await page.context().addCookies(['_ga', '_ga_J2K8PKY3C2'].map((name) => ({ name, value: 'test', domain: '127.0.0.1', path: '/' })));
+}
+
+for (const [name, lang] of [['Chiudi', 'it'], ['Rifiuta', 'it'], ['Close', 'en'], ['Reject', 'en']]) {
+  test(`nothing third-party loads before a choice or after ${name}`, async ({ page }) => {
+    const requests = await stubAnalytics(page);
+    const thirdParty = [];
+    page.on('request', (request) => { if (!request.url().startsWith('http://127.0.0.1:4321/') && !request.url().startsWith('data:')) thirdParty.push(request.url()); });
+    await page.goto(`/${lang}/`, { waitUntil: 'networkidle' });
+    await expect(banner(page)).toBeVisible();
+    expect(await storedConsent(page)).toBeNull();
+    for (const checkbox of await banner(page).locator('input').all()) await expect(checkbox).not.toBeChecked();
+
+    await banner(page).getByRole('button', { name }).click();
+    await expect(banner(page)).toBeHidden();
+    expect(await storedConsent(page)).toMatchObject({ google: false, cloudflare: false, version: consentVersion, updatedAt: expect.any(String) });
+    await page.reload({ waitUntil: 'networkidle' });
+    await expect(banner(page)).toBeHidden();
+    expect(requests).toEqual({ google: [], cloudflare: [] });
+    expect(thirdParty).toEqual([]);
+    expect(await page.evaluate(() => Boolean(window.gtag))).toBe(false);
+  });
+}
+
+test('Accept loads both analytics providers, also on the next visit', async ({ page }) => {
+  const requests = await stubAnalytics(page);
   await page.goto('/it/');
-  await expect(page.locator('[data-cookie-banner]')).toBeVisible();
-  expect(await page.evaluate(() => Boolean(window.gtag))).toBe(false);
-  await page.getByRole('button', { name: 'Rifiuta' }).click();
-  await page.waitForLoadState('domcontentloaded');
-  expect(await page.evaluate(() => Boolean(window.gtag))).toBe(false);
-  expect(await page.evaluate(() => localStorage.getItem('mmt-cookie-consent'))).toContain('rejected');
+  await banner(page).getByRole('button', { name: 'Accetta' }).click();
+  await expect.poll(() => requests).toEqual({
+    google: ['https://www.googletagmanager.com/gtag/js?id=G-J2K8PKY3C2'],
+    cloudflare: ['https://static.cloudflareinsights.com/beacon.min.js']
+  });
+  // Without this attribute the beacon loads but never reports.
+  await expect(page.locator('script[src*="cloudflareinsights"]')).toHaveAttribute('data-cf-beacon', '{"token":"5b670300b7c94375a32d8aa2445dae41"}');
+  expect(await storedConsent(page)).toMatchObject({ google: true, cloudflare: true });
+  await page.reload();
+  await expect.poll(() => [requests.google.length, requests.cloudflare.length]).toEqual([2, 2]);
+  await expect(banner(page)).toBeHidden();
 });
 
-test('custom interaction events require Analytics consent', async ({ page }) => {
+for (const [label, chosen, other] of [['Google Analytics', 'google', 'cloudflare'], ['Cloudflare Web Analytics', 'cloudflare', 'google']]) {
+  test(`saving only ${label} loads only that provider`, async ({ page }) => {
+    const requests = await stubAnalytics(page);
+    await page.goto('/it/');
+    await banner(page).getByText('Personalizza').click();
+    await banner(page).getByLabel(label).check();
+    await banner(page).getByRole('button', { name: 'Salva scelte' }).click();
+    await expect.poll(() => requests[chosen].length).toBe(1);
+    await page.reload({ waitUntil: 'networkidle' });
+    expect(requests[chosen]).toHaveLength(2);
+    expect(requests[other]).toEqual([]);
+    expect(await storedConsent(page)).toMatchObject({ [chosen]: true, [other]: false });
+  });
+}
+
+test('custom interaction events require Google Analytics consent', async ({ page }) => {
+  await stubAnalytics(page);
+  const setConsent = (google) => page.evaluate(([key, version, google]) => localStorage.setItem(key, JSON.stringify({ google, cloudflare: true, updatedAt: new Date().toISOString(), version })), [consentKey, consentVersion, google]);
   await page.goto('/it/');
+  await setConsent(false);
+  await page.reload();
   await page.locator('[data-analytics-event="gallery_open"]').first().click();
   expect(await page.evaluate(() => Boolean(window.gtag))).toBe(false);
   expect(await page.evaluate(() => Boolean(window.dataLayer))).toBe(false);
 
-  await page.evaluate(() => localStorage.setItem('mmt-cookie-consent', JSON.stringify({ value: 'accepted', updatedAt: new Date().toISOString(), version: '2026-07-12' })));
+  await setConsent(true);
   await page.reload();
   await page.locator('[data-analytics-event="gallery_open"]').first().click();
   await expect.poll(() => page.evaluate(() => window.dataLayer.some((entry) => {
@@ -74,23 +147,78 @@ test('custom interaction events require Analytics consent', async ({ page }) => 
   }))).toBe(true);
 });
 
-test('changing preferences revokes Analytics and deletes its cookies', async ({ page }) => {
+test('reopening preferences changes nothing until a choice, then revoking removes Analytics', async ({ page }) => {
+  const requests = await stubAnalytics(page);
   await page.goto('/it/');
-  await page.getByRole('button', { name: 'Accetta' }).click();
-  await expect.poll(() => page.evaluate(() => Boolean(window.gtag))).toBe(true);
-  await page.evaluate(() => {
-    document.cookie = '_ga=test; path=/';
-    document.cookie = '_ga_J2K8PKY3C2=test; path=/';
-  });
+  await banner(page).getByRole('button', { name: 'Accetta' }).click();
+  await expect.poll(() => [requests.google.length, requests.cloudflare.length]).toEqual([1, 1]);
+  await addGaCookies(page);
+  const accepted = await storedConsent(page);
 
-  await page.goto('/it/cookie-policy/');
-  await page.getByRole('button', { name: 'Modifica preferenze cookie' }).click();
-  await expect(page.locator('[data-cookie-banner]')).toBeVisible();
-  expect(await page.evaluate(() => localStorage.getItem('mmt-cookie-consent'))).toBeNull();
-  expect(await page.evaluate(() => window['ga-disable-G-J2K8PKY3C2'])).toBe(true);
-  expect(await page.evaluate(() => document.cookie)).not.toContain('_ga');
+  const footerButton = page.locator('footer').getByRole('button', { name: 'Preferenze cookie' });
+  await footerButton.press('Enter');
+  await expect(banner(page)).toBeFocused();
+  await expect(banner(page).getByLabel('Google Analytics')).toBeChecked();
+  await expect(banner(page).getByLabel('Cloudflare Web Analytics')).toBeChecked();
+  await banner(page).getByRole('button', { name: 'Chiudi' }).click();
+  await expect(banner(page)).toBeHidden();
+  await expect(footerButton).toBeFocused();
+  expect(await storedConsent(page)).toEqual(accepted);
+  expect(await gaCookies(page)).toHaveLength(2);
 
-  await page.getByRole('button', { name: 'Rifiuta' }).click();
-  await page.waitForLoadState('domcontentloaded');
+  await footerButton.click();
+  requests.google.length = 0;
+  requests.cloudflare.length = 0;
+  const reloaded = page.waitForEvent('load');
+  await banner(page).getByRole('button', { name: 'Rifiuta' }).click();
+  await reloaded;
+  await page.waitForLoadState('networkidle');
+  expect(await gaCookies(page)).toEqual([]);
+  expect(requests).toEqual({ google: [], cloudflare: [] });
   expect(await page.evaluate(() => Boolean(window.gtag))).toBe(false);
+  expect(await storedConsent(page)).toMatchObject({ google: false, cloudflare: false });
+});
+
+test('turning off only Cloudflare reloads with only Google Analytics', async ({ page }) => {
+  const requests = await stubAnalytics(page);
+  await page.goto('/en/');
+  await banner(page).getByRole('button', { name: 'Accept' }).click();
+  await expect.poll(() => [requests.google.length, requests.cloudflare.length]).toEqual([1, 1]);
+  await addGaCookies(page);
+  await page.locator('footer').getByRole('button', { name: 'Cookie preferences' }).click();
+  await banner(page).getByLabel('Cloudflare Web Analytics').uncheck();
+  const reloaded = page.waitForEvent('load');
+  await banner(page).getByRole('button', { name: 'Save choices' }).click();
+  await reloaded;
+  await page.waitForLoadState('networkidle');
+  expect([requests.google.length, requests.cloudflare.length]).toEqual([2, 1]);
+  expect(await gaCookies(page)).toHaveLength(2);
+});
+
+for (const [name, record] of [
+  ['old-version', JSON.stringify({ value: 'accepted', updatedAt: '2026-07-12T00:00:00.000Z', version: '2026-07-12' })],
+  ['malformed', JSON.stringify({ google: 'yes', cloudflare: true, version: consentVersion })],
+  ['non-JSON', 'accepted']
+]) {
+  test(`${name} consent record asks again and loads nothing`, async ({ page }) => {
+    const requests = await stubAnalytics(page);
+    await addGaCookies(page);
+    await page.addInitScript(([key, value]) => localStorage.setItem(key, value), [consentKey, record]);
+    await page.goto('/it/', { waitUntil: 'networkidle' });
+    await expect(banner(page)).toBeVisible();
+    expect(requests).toEqual({ google: [], cloudflare: [] });
+    expect(await gaCookies(page)).toEqual([]);
+  });
+}
+
+test('expanded cookie banner fits a mobile screen without covering it', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/it/');
+  await banner(page).getByRole('button', { name: 'Chiudi' }).click();
+  await page.locator('footer').getByRole('button', { name: 'Preferenze cookie' }).click();
+  await expect(banner(page).getByRole('button', { name: 'Salva scelte' })).toBeInViewport({ ratio: 1 });
+  const { x, width, height } = await banner(page).boundingBox();
+  expect(x).toBeGreaterThanOrEqual(0);
+  expect(x + width).toBeLessThanOrEqual(390);
+  expect(height).toBeLessThanOrEqual(844 * 0.8);
 });

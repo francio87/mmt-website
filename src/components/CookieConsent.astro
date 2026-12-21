@@ -2,38 +2,49 @@
 import { site } from '../data/site.js';
 const { lang } = Astro.props;
 const copy = lang === 'en'
-  ? { message: 'We use necessary local storage and, only with your consent, load Google Analytics. You can accept or reject.', accept: 'Accept', reject: 'Reject', policy: 'Read the Cookie Policy' }
-  : { message: 'Usiamo memorie locali tecniche necessarie e, solo con il tuo consenso, carichiamo Google Analytics. Puoi accettare o rifiutare.', accept: 'Accetta', reject: 'Rifiuta', policy: 'Leggi la Cookie Policy' };
+  ? { label: 'Cookie preferences', close: 'Close', message: 'We always use technical local storage, which the site needs. Only with your consent, we also use statistics tools: Google Analytics and Cloudflare Web Analytics. If you close this banner with the X, you continue browsing with no tools other than technical ones. You can change your choice at any time from “Cookie preferences” at the bottom of the page.', policy: 'Read the Privacy and Cookie Policy', accept: 'Accept', reject: 'Reject', customise: 'Customise', save: 'Save choices' }
+  : { label: 'Preferenze cookie', close: 'Chiudi', message: 'Usiamo sempre memorie locali tecniche, necessarie al sito. Solo con il tuo consenso usiamo anche strumenti statistici: Google Analytics e Cloudflare Web Analytics. Se chiudi questo banner con la X, continui a navigare senza strumenti diversi da quelli tecnici. Puoi cambiare scelta in ogni momento da “Preferenze cookie” in fondo alla pagina.', policy: 'Leggi la Privacy e Cookie Policy', accept: 'Accetta', reject: 'Rifiuta', customise: 'Personalizza', save: 'Salva scelte' };
 ---
-<section class="cookie-banner" data-cookie-banner data-analytics-id={site.analyticsId} data-analytics-events-enabled={site.analyticsEventsEnabled ? 'true' : 'false'} hidden aria-label="Cookie" aria-live="polite">
-  <p>{copy.message}</p>
+<section class="cookie-banner" data-cookie-banner data-analytics-id={site.analyticsId} data-analytics-events-enabled={site.analyticsEventsEnabled ? 'true' : 'false'} data-cloudflare-token={site.cloudflareAnalyticsToken} hidden tabindex="-1" aria-label={copy.label} aria-live="polite">
+  <button class="button primary cookie-banner-close" type="button" data-cookie-close aria-label={copy.close}><span aria-hidden="true">✕</span></button>
+  <p>{copy.message} <a href={`/${lang}/cookie-policy/`}>{copy.policy}</a></p>
   <div class="cookie-banner-actions">
-    <button class="button primary" type="button" data-cookie-consent="accepted">{copy.accept}</button>
-    <button class="button ghost" type="button" data-cookie-consent="rejected">{copy.reject}</button>
-    <a class="button ghost" href={`/${lang}/cookie-policy/`}>{copy.policy}</a>
+    <button class="button primary" type="button" data-cookie-accept>{copy.accept}</button>
+    <button class="button primary" type="button" data-cookie-reject>{copy.reject}</button>
   </div>
+  <details>
+    <summary>{copy.customise}</summary>
+    <label><input type="checkbox" data-cookie-google autocomplete="off"> Google Analytics</label>
+    <label><input type="checkbox" data-cookie-cloudflare autocomplete="off"> Cloudflare Web Analytics</label>
+    <button class="button ghost" type="button" data-cookie-save>{copy.save}</button>
+  </details>
 </section>
 
 <script>
   const consentKey = 'mmt-cookie-consent';
-  const consentVersion = '2026-07-12';
+  const consentVersion = '2026-12-21';
   const banner = document.querySelector('[data-cookie-banner]');
-  const analyticsId = banner?.dataset.analyticsId;
-  const analyticsEventsEnabled = banner?.dataset.analyticsEventsEnabled === 'true';
+  const googleChoice = banner.querySelector('[data-cookie-google]');
+  const cloudflareChoice = banner.querySelector('[data-cookie-cloudflare]');
+  const analyticsId = banner.dataset.analyticsId;
+  const analyticsEventsEnabled = banner.dataset.analyticsEventsEnabled === 'true';
+  const cloudflareToken = banner.dataset.cloudflareToken;
+  let cloudflareLoaded = false;
+  let opener;
 
   function readConsent() {
     const stored = localStorage.getItem(consentKey);
     if (!stored) return null;
     try {
       const consent = JSON.parse(stored);
-      return consent?.value === 'accepted' || consent?.value === 'rejected' ? consent.value : null;
+      return consent?.version === consentVersion && typeof consent.google === 'boolean' && typeof consent.cloudflare === 'boolean' ? consent : null;
     } catch {
       return null;
     }
   }
 
-  function saveConsent(value) {
-    localStorage.setItem(consentKey, JSON.stringify({ value, updatedAt: new Date().toISOString(), version: consentVersion }));
+  function saveConsent({ google, cloudflare }) {
+    localStorage.setItem(consentKey, JSON.stringify({ google, cloudflare, updatedAt: new Date().toISOString(), version: consentVersion }));
   }
 
   function setAnalyticsDisabled(disabled) {
@@ -48,7 +59,8 @@ const copy = lang === 'en'
   function deleteAnalyticsCookies() {
     const names = document.cookie.split(';').map((cookie) => cookie.trim().split('=')[0]).filter((name) => /^_ga(?:_|$)/i.test(name));
     const paths = ['/', window.location.pathname];
-    const domains = ['', `; domain=${window.location.hostname}`, `; domain=.${window.location.hostname}`];
+    // GA stores its cookies on the registrable domain, so try every parent of the current host.
+    const domains = ['', ...window.location.hostname.split('.').map((_, index, parts) => `; domain=${parts.slice(index).join('.')}`)];
     names.forEach((name) => paths.forEach((path) => domains.forEach((domain) => {
       document.cookie = `${name}=; Max-Age=0; path=${path}${domain}; SameSite=Lax`;
     })));
@@ -61,13 +73,8 @@ const copy = lang === 'en'
   }
 
   function loadAnalytics() {
-    if (!analyticsId) return;
+    if (!analyticsId || window.gtag) return;
     setAnalyticsDisabled(false);
-    if (window.gtag) {
-      updateAnalyticsConsent('granted');
-      window.gtag('config', analyticsId, { anonymize_ip: true });
-      return;
-    }
     window.dataLayer = window.dataLayer || [];
     window.gtag = function gtag(){ window.dataLayer.push(arguments); };
     window.gtag('js', new Date());
@@ -79,9 +86,20 @@ const copy = lang === 'en'
     document.head.appendChild(script);
   }
 
+  function loadCloudflareAnalytics() {
+    if (!cloudflareToken || cloudflareLoaded) return;
+    cloudflareLoaded = true;
+    const script = document.createElement('script');
+    script.type = 'module';
+    // The beacon finds its token through this attribute: ?token= is not read when it runs as a module.
+    script.dataset.cfBeacon = JSON.stringify({ token: cloudflareToken });
+    script.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    document.head.appendChild(script);
+  }
+
   function trackInteraction(target) {
     const eventName = target.dataset.analyticsEvent;
-    if (!analyticsEventsEnabled || !eventName || readConsent() !== 'accepted' || !window.gtag) return;
+    if (!analyticsEventsEnabled || !eventName || !readConsent()?.google || !window.gtag) return;
 
     const parameters = { language: document.body.dataset.language };
     if (target.dataset.analyticsDestination) parameters.destination = target.dataset.analyticsDestination;
@@ -90,39 +108,56 @@ const copy = lang === 'en'
     window.gtag('event', eventName, parameters);
   }
 
-  function applyConsent(value) {
-    saveConsent(value);
+  function applyConsent(consent) {
+    if (consent?.google) loadAnalytics();
+    else revokeAnalytics();
+    if (consent?.cloudflare) loadCloudflareAnalytics();
+  }
+
+  function closeBanner() {
     banner.hidden = true;
-    if (value === 'accepted') {
-      loadAnalytics();
-      return;
-    }
-    revokeAnalytics();
-    window.location.reload();
+    opener?.focus();
   }
 
-  function showConsentBanner() {
+  function chooseConsent(consent) {
+    // A loaded provider cannot be unloaded: only a reload stops it.
+    const mustReload = (window.gtag && !consent.google) || (cloudflareLoaded && !consent.cloudflare);
+    saveConsent(consent);
+    closeBanner();
+    if (mustReload) {
+      if (!consent.google) revokeAnalytics();
+      window.location.reload();
+      return;
+    }
+    applyConsent(consent);
+  }
+
+  function openPreferences(event) {
     const consent = readConsent();
-    if (consent === 'accepted') {
-      loadAnalytics();
-      return;
-    }
-    if (consent === 'rejected') revokeAnalytics();
-    else banner.hidden = false;
+    opener = event.currentTarget;
+    googleChoice.checked = Boolean(consent?.google);
+    cloudflareChoice.checked = Boolean(consent?.cloudflare);
+    banner.querySelector('details').open = true;
+    banner.hidden = false;
+    banner.focus();
   }
 
-  banner?.querySelectorAll('[data-cookie-consent]').forEach((button) => button.addEventListener('click', () => applyConsent(button.dataset.cookieConsent)));
+  banner.querySelector('[data-cookie-accept]').addEventListener('click', () => chooseConsent({ google: true, cloudflare: true }));
+  banner.querySelector('[data-cookie-reject]').addEventListener('click', () => chooseConsent({ google: false, cloudflare: false }));
+  banner.querySelector('[data-cookie-save]').addEventListener('click', () => chooseConsent({ google: googleChoice.checked, cloudflare: cloudflareChoice.checked }));
+  banner.querySelector('[data-cookie-close]').addEventListener('click', () => {
+    if (readConsent()) closeBanner();
+    else chooseConsent({ google: false, cloudflare: false });
+  });
+  document.querySelectorAll('[data-open-cookie-preferences]').forEach((button) => button.addEventListener('click', openPreferences));
   if (analyticsEventsEnabled) {
     document.addEventListener('click', (event) => {
       const target = event.target.closest('[data-analytics-event]');
       if (target) trackInteraction(target);
     });
   }
-  document.querySelector('[data-reset-cookie-consent]')?.addEventListener('click', () => {
-    revokeAnalytics();
-    localStorage.removeItem(consentKey);
-    banner.hidden = false;
-    banner.querySelector('[data-cookie-consent="accepted"]')?.focus();
-  });
-  showConsentBanner();
+
+  const storedConsent = readConsent();
+  applyConsent(storedConsent);
+  banner.hidden = Boolean(storedConsent);
 </script>
