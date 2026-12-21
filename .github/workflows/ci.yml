@@ -16,6 +16,10 @@ concurrency:
 jobs:
   test-and-deploy:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      # write is needed to publish the preview URL as a commit status.
+      statuses: write
     environment:
       name: ${{ github.ref_name == 'master' && 'production' || 'preview' }}
       url: ${{ steps.deploy.outputs.url }}
@@ -58,6 +62,14 @@ jobs:
           url=$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' "$log" | tail -1)
           echo "url=$url" >> "$GITHUB_OUTPUT"
           echo "Deployed: $url" >> "$GITHUB_STEP_SUMMARY"
+
+      # A commit status, not a comment: it shows in the PR checks even when the PR is opened after the push.
+      - name: Show preview URL in the pull request
+        if: github.ref_name != 'master'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          URL: ${{ steps.deploy.outputs.url }}
+        run: gh api "repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA" -f state=success -f context=Preview -f target_url="$URL" -f description="$URL"
 
   container:
     needs: test-and-deploy
