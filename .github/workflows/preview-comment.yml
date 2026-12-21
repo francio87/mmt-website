@@ -1,0 +1,27 @@
+name: Preview comment
+
+# ci.yml comments the preview URL after each deploy. This covers a PR opened after that run has finished.
+on:
+  pull_request:
+    types: [opened, reopened]
+
+permissions:
+  statuses: read
+  pull-requests: write
+
+jobs:
+  comment:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Comment the preview URL
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          url=$(gh api "repos/$GH_REPO/commits/$SHA/status" -q '[.statuses[] | select(.context == "Preview")][0].target_url // empty')
+          # No URL yet: ci.yml is still running and will comment by itself.
+          if [ -n "$url" ]; then
+            gh pr comment "$PR" --edit-last --create-if-none --body "🔎 Preview: $url (commit $SHA)"
+          fi

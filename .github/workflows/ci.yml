@@ -20,6 +20,8 @@ jobs:
       contents: read
       # write is needed to publish the preview URL as a commit status.
       statuses: write
+      # write is needed to comment the preview URL on the pull request.
+      pull-requests: write
     environment:
       name: ${{ github.ref_name == 'master' && 'production' || 'preview' }}
       url: ${{ steps.deploy.outputs.url }}
@@ -63,13 +65,19 @@ jobs:
           echo "url=$url" >> "$GITHUB_OUTPUT"
           echo "Deployed: $url" >> "$GITHUB_STEP_SUMMARY"
 
-      # A commit status, not a comment: it shows in the PR checks even when the PR is opened after the push.
+      # The status comes first: preview-comment.yml reads it when the PR is opened after this run.
       - name: Show preview URL in the pull request
         if: github.ref_name != 'master'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           URL: ${{ steps.deploy.outputs.url }}
-        run: gh api "repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA" -f state=success -f context=Preview -f target_url="$URL" -f description="$URL"
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh api "repos/$GH_REPO/statuses/$GITHUB_SHA" -f state=success -f context=Preview -f target_url="$URL" -f description="$URL"
+          pr=$(gh pr list --head "$GITHUB_REF_NAME" --state open --json number -q '.[0].number // empty')
+          if [ -n "$pr" ]; then
+            gh pr comment "$pr" --edit-last --create-if-none --body "🔎 Preview: $URL (commit $GITHUB_SHA)"
+          fi
 
   container:
     needs: test-and-deploy
