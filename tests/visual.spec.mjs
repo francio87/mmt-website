@@ -8,7 +8,7 @@ const viewports = [
 
 for (const viewport of viewports) {
   test(`visual home ${viewport.name}`, async ({ page }) => {
-    await page.addInitScript(() => localStorage.setItem('mmt-cookie-consent', JSON.stringify({ value: 'rejected', updatedAt: '2026-07-12T00:00:00.000Z', version: '2026-07-12' })));
+    await page.addInitScript(() => localStorage.setItem('mmt-cookie-consent', JSON.stringify({ google: false, cloudflare: false, updatedAt: '2026-12-21T00:00:00.000Z', version: '2026-12-21' })));
     await page.setViewportSize(viewport);
     await page.goto('/it/', { waitUntil: 'networkidle' });
     await expect(page.locator('.hero-content')).toBeVisible();
