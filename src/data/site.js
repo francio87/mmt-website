@@ -9,7 +9,7 @@ export const site = {
   analyticsEventsEnabled: true,
   // Public token, visible in the page source.
   cloudflareAnalyticsToken: '5b670300b7c94375a32d8aa2445dae41',
-  owner: { name: 'Davide Franceschelli', email: '42090061+francio87@users.noreply.github.com' }
+  owner: { name: 'Davide Franceschelli', email: 'privacy@marmittedeigiganti.com' }
 };
 
 export const locales = {
