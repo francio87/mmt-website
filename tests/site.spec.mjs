@@ -222,3 +222,100 @@ test('expanded cookie banner fits a mobile screen without covering it', async ({
   expect(x + width).toBeLessThanOrEqual(390);
   expect(height).toBeLessThanOrEqual(844 * 0.8);
 });
+
+for (const [lang, label] of [['it', 'Divieto permanente di balneazione'], ['en', 'Permanent ban on swimming']]) {
+  test(`${lang} visit section links the swimming ban to the municipality`, async ({ page }) => {
+    await page.goto(`/${lang}/`);
+    await expect(page.locator('#visita').getByRole('link', { name: label })).toHaveAttribute('href', /^https:\/\/www\.comune\.fossombrone\.ps\.it\//);
+  });
+}
+
+test('map credits OpenStreetMap and has a visible Google Maps button', async ({ page }) => {
+  await page.goto('/it/');
+  await expect(page.locator('#mappa figcaption')).toContainText('© OpenStreetMap contributors, dati con licenza ODbL');
+  const button = page.locator('#mappa').getByRole('link', { name: 'Apri in Google Maps', exact: true });
+  await expect(button).toHaveAttribute('href', /^https:\/\/www\.google\.com\/maps\//);
+  await expect(page.locator('#mappa figure a')).toHaveAttribute('href', await button.getAttribute('href'));
+  const map = page.locator('#mappa img');
+  await map.scrollIntoViewIfNeeded();
+  await expect.poll(() => map.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
+});
+
+for (const viewport of [{ width: 844, height: 390 }, { width: 640, height: 360 }]) {
+  test(`every menu entry can be reached at ${viewport.width}x${viewport.height}`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await page.goto('/it/');
+    await banner(page).getByRole('button', { name: 'Chiudi' }).click();
+    await page.getByRole('button', { name: 'Apri menu di navigazione' }).click();
+    const lastEntry = page.locator('[data-nav] a').last();
+    await lastEntry.scrollIntoViewIfNeeded();
+    await expect(lastEntry).toBeInViewport({ ratio: 1 });
+  });
+}
+
+for (const width of [390, 900, 1440]) {
+  test(`intro caption is inside its figure at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto('/it/');
+    const figure = await page.locator('.intro-figure').boundingBox();
+    const caption = await page.locator('.intro-figure figcaption').boundingBox();
+    expect(caption.y + caption.height).toBeLessThanOrEqual(figure.y + figure.height + 1);
+  });
+}
+
+test('first-visit cookie banner is compact, reached first and never hides the focus', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/it/');
+  expect((await banner(page).boundingBox()).height).toBeLessThanOrEqual(844 * 0.33);
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Tab');
+  await expect(banner(page).getByRole('button', { name: 'Chiudi' })).toBeFocused();
+
+  const lastFooterLink = page.locator('footer button');
+  await lastFooterLink.focus();
+  // The page scrolls smoothly, so wait for it to settle.
+  await expect.poll(async () => {
+    const link = await lastFooterLink.boundingBox();
+    return link.y + link.height <= (await banner(page).boundingBox()).y;
+  }).toBe(true);
+
+  await banner(page).getByRole('button', { name: 'Rifiuta' }).click();
+  await expect(page.locator('#main')).toBeFocused();
+});
+
+test('gallery arrows and keyboard move between photos and wrap around', async ({ page }) => {
+  await page.goto('/it/');
+  await banner(page).getByRole('button', { name: 'Chiudi' }).click();
+  const total = await page.locator('[data-lightbox-index]').count();
+  await page.locator('[data-lightbox-index="0"]').click();
+  const caption = page.locator('[data-gallery-caption]');
+  const first = await caption.textContent();
+  await page.getByRole('button', { name: 'Immagine successiva' }).click();
+  await expect(caption).not.toHaveText(first);
+  for (let i = 1; i < total; i += 1) await page.keyboard.press('ArrowRight');
+  await expect(caption).toHaveText(first);
+  await page.getByRole('button', { name: 'Immagine precedente' }).click();
+  await expect(caption).not.toHaveText(first);
+});
+
+test('answers open on demand', async ({ page }) => {
+  await page.goto('/it/');
+  const item = page.locator('.faq-item').first();
+  await expect(item.locator('p')).toBeHidden();
+  await item.locator('summary').press('Enter');
+  await expect(item.locator('p')).toBeVisible();
+});
+
+test('reduced motion shows every section without scrolling', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/it/');
+  await expect(page.locator('html')).toHaveClass(/js/);
+  await expect(page.locator('.reveal').last()).toHaveCSS('opacity', '1');
+});
+
+test('titles, answers and footer share the same left edge on desktop', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/it/');
+  const lefts = await page.locator('#faq-title, .faq-item, #visita-title, #mappa-title, .site-footer p').evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().left)));
+  expect(new Set(lefts).size).toBe(1);
+});

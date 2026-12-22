@@ -2,8 +2,8 @@
 import { site } from '../data/site.js';
 const { lang } = Astro.props;
 const copy = lang === 'en'
-  ? { label: 'Cookie preferences', close: 'Close', message: 'We always use technical local storage, which the site needs. Only with your consent, we also use statistics tools: Google Analytics and Cloudflare Web Analytics. If you close this banner with the X, you continue browsing with no tools other than technical ones. You can change your choice at any time from “Cookie preferences” at the bottom of the page.', policy: 'Read the Privacy and Cookie Policy', accept: 'Accept', reject: 'Reject', customise: 'Customise', save: 'Save choices' }
-  : { label: 'Preferenze cookie', close: 'Chiudi', message: 'Usiamo sempre memorie locali tecniche, necessarie al sito. Solo con il tuo consenso usiamo anche strumenti statistici: Google Analytics e Cloudflare Web Analytics. Se chiudi questo banner con la X, continui a navigare senza strumenti diversi da quelli tecnici. Puoi cambiare scelta in ogni momento da “Preferenze cookie” in fondo alla pagina.', policy: 'Leggi la Privacy e Cookie Policy', accept: 'Accetta', reject: 'Rifiuta', customise: 'Personalizza', save: 'Salva scelte' };
+  ? { label: 'Cookie preferences', close: 'Close', message: 'With your consent we use statistics tools (Google Analytics and Cloudflare Web Analytics). If you refuse or close with the X, only the technical storage the site needs remains.', policy: 'Privacy and Cookie Policy', accept: 'Accept', reject: 'Reject', customise: 'Customise', save: 'Save choices' }
+  : { label: 'Preferenze cookie', close: 'Chiudi', message: 'Con il tuo consenso usiamo strumenti statistici (Google Analytics e Cloudflare Web Analytics). Se rifiuti o chiudi con la X, restano solo le memorie tecniche necessarie al sito.', policy: 'Privacy e Cookie Policy', accept: 'Accetta', reject: 'Rifiuta', customise: 'Personalizza', save: 'Salva scelte' };
 ---
 <section class="cookie-banner" data-cookie-banner data-analytics-id={site.analyticsId} data-analytics-events-enabled={site.analyticsEventsEnabled ? 'true' : 'false'} data-cloudflare-token={site.cloudflareAnalyticsToken} hidden tabindex="-1" aria-label={copy.label} aria-live="polite">
   <button class="button primary cookie-banner-close" type="button" data-cookie-close aria-label={copy.close}><span aria-hidden="true">✕</span></button>
@@ -116,7 +116,8 @@ const copy = lang === 'en'
 
   function closeBanner() {
     banner.hidden = true;
-    opener?.focus();
+    // On the first choice nothing opened the banner: without a target, focus would be lost.
+    (opener ?? document.getElementById('main')).focus();
   }
 
   function chooseConsent(consent) {

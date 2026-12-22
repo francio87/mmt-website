@@ -28,8 +28,9 @@ const lightboxItems = content.gallery.items.map((item, index) => ({ src: lightbo
 ---
 <BaseLayout lang={lang} title={locale.title} description={locale.description} defaultRoute={defaultRoute}>
   <a class="skip-link" href="#main">{lang === 'en' ? 'Skip to content' : 'Salta al contenuto'}</a>
+  <CookieConsent lang={lang} />
   <Header lang={lang} nav={content.nav} />
-  <main id="main">
+  <main id="main" tabindex="-1">
     <Hero content={content.hero} />
     <Intro content={content.intro} />
     <Story content={content.story} />
@@ -45,5 +46,4 @@ const lightboxItems = content.gallery.items.map((item, index) => ({ src: lightbo
   <Footer lang={lang} content={content.footer} />
   <NavigationEnhancements />
   <RevealEnhancements />
-  <CookieConsent lang={lang} />
 </BaseLayout>
