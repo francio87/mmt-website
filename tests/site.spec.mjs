@@ -222,3 +222,63 @@ test('expanded cookie banner fits a mobile screen without covering it', async ({
   expect(x + width).toBeLessThanOrEqual(390);
   expect(height).toBeLessThanOrEqual(844 * 0.8);
 });
+
+for (const [lang, title] of [['it', 'Alle Marmitte dei Giganti è vietato fare il bagno'], ['en', 'Swimming is banned at the Marmitte dei Giganti']]) {
+  test(`${lang} safety notice comes right after the hero and links to the municipality`, async ({ page }) => {
+    await page.goto(`/${lang}/`);
+    const notice = page.locator('.hero + .safety');
+    await expect(notice.getByRole('heading', { name: title })).toBeVisible();
+    await expect(notice.getByRole('link')).toHaveAttribute('href', /^https:\/\/www\.comune\.fossombrone\.ps\.it\//);
+  });
+}
+
+test('map credits OpenStreetMap and has a visible Google Maps button', async ({ page }) => {
+  await page.goto('/it/');
+  await expect(page.locator('#mappa figcaption')).toContainText('© OpenStreetMap contributors, dati con licenza ODbL');
+  await expect(page.locator('#mappa').getByRole('link', { name: 'Apri in Google Maps' })).toHaveAttribute('href', /^https:\/\/www\.google\.com\/maps\//);
+  const map = page.locator('#mappa img');
+  await map.scrollIntoViewIfNeeded();
+  await expect.poll(() => map.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
+});
+
+for (const viewport of [{ width: 844, height: 390 }, { width: 640, height: 360 }]) {
+  test(`every menu entry can be reached at ${viewport.width}x${viewport.height}`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await page.goto('/it/');
+    await banner(page).getByRole('button', { name: 'Chiudi' }).click();
+    await page.getByRole('button', { name: 'Apri menu di navigazione' }).click();
+    const lastEntry = page.locator('[data-nav] a').last();
+    await lastEntry.scrollIntoViewIfNeeded();
+    await expect(lastEntry).toBeInViewport({ ratio: 1 });
+  });
+}
+
+for (const width of [390, 900, 1440]) {
+  test(`intro caption is inside its figure at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto('/it/');
+    const figure = await page.locator('.intro-figure').boundingBox();
+    const caption = await page.locator('.intro-figure figcaption').boundingBox();
+    expect(caption.y + caption.height).toBeLessThanOrEqual(figure.y + figure.height + 1);
+  });
+}
+
+test('first-visit cookie banner is compact, reached first and never hides the focus', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/it/');
+  expect((await banner(page).boundingBox()).height).toBeLessThanOrEqual(844 * 0.33);
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Tab');
+  await expect(banner(page).getByRole('button', { name: 'Chiudi' })).toBeFocused();
+
+  const lastFooterLink = page.locator('footer button');
+  await lastFooterLink.focus();
+  // The page scrolls smoothly, so wait for it to settle.
+  await expect.poll(async () => {
+    const link = await lastFooterLink.boundingBox();
+    return link.y + link.height <= (await banner(page).boundingBox()).y;
+  }).toBe(true);
+
+  await banner(page).getByRole('button', { name: 'Rifiuta' }).click();
+  await expect(page.locator('#main')).toBeFocused();
+});

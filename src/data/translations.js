@@ -19,7 +19,6 @@ export const translations = {
     'La gola nascosta del Metauro': 'The hidden gorge of the Metauro',
     'Le Marmitte dei Giganti si trovano a San Lazzaro, frazione di Fossombrone, lungo un tratto in cui il Metauro abbandona per poco il profilo aperto della valle e scorre fra pareti ravvicinate.': 'The Marmitte dei Giganti are in San Lazzaro, a hamlet of Fossombrone, along a stretch where the Metauro briefly leaves the open valley and flows between close rock walls.',
     'La forra è breve ma intensa: rocce chiare, acqua verde, vegetazione di sponda e cavità levigate si alternano in uno spazio raccolto, visibile dall’alto nella zona del Ponte dei Saltelli e, dove consentito, anche dai percorsi che scendono verso il fiume.': 'The gorge is short but striking: pale rocks, green water, riverbank vegetation and smooth cavities alternate in a compact setting, visible from above near Ponte dei Saltelli and, where allowed, from paths descending towards the river.',
-    'Dal Ponte dei Saltelli la forra si apre tra pareti calcaree, vegetazione e acqua verde del Metauro.': 'From Ponte dei Saltelli, the gorge opens between limestone walls, vegetation and the green water of the Metauro.',
     'Roccia, acqua, tempo': 'Rock, water, time',
     'Acqua, roccia e silenzio tra pareti scolpite': 'Water, rock and silence between sculpted walls',
     'Qui il paesaggio non si rivela tutto insieme. Prima si percepisce il rumore dell’acqua, poi il taglio verticale della gola, infine le superfici arrotondate che danno il nome al luogo. Le marmitte non sono semplici buche nella roccia: sono la traccia visibile di una corrente che ha lavorato sempre negli stessi punti.': 'Here the landscape does not reveal itself all at once. First you hear the water, then you notice the vertical cut of the gorge and finally the rounded surfaces that give the place its name. These potholes are not simply holes in the rock: they are the visible trace of a current working repeatedly in the same places.',
@@ -43,15 +42,11 @@ export const translations = {
     'Ponte dei Saltelli': 'Ponte dei Saltelli',
     'Il Ponte dei Saltelli scavalca la Forra di San Lazzaro e offre un affaccio dall’alto sul disegno del canyon. Il nome è legato ai piccoli salti d’acqua presenti lungo questo tratto del Metauro.': 'Ponte dei Saltelli spans San Lazzaro Gorge and offers a clear view down into the canyon. Its name refers to the small cascades along this stretch of the Metauro.',
     'Origine antica, non documentata con certezza': 'Ancient origin, not documented with certainty',
-    'Ricostruito nel dopoguerra dopo la distruzione del 1944': 'Rebuilt after the war following its destruction in 1944',
     'Affaccio sulle pareti calcaree e sulle cavità': 'View over the limestone walls and cavities',
     'Visita responsabile': 'Responsible visit',
     'Un ambiente naturale fragile': 'A fragile natural environment',
     'La bellezza del luogo non deve far dimenticare che si tratta di un ambiente fluviale. Il livello dell’acqua può cambiare e le rocce bagnate diventano scivolose.': 'It is a beautiful place, but it is still a river environment. Water levels can change quickly, and wet rocks can be slippery.',
     'Segui la segnaletica presente sul posto': 'Follow the signs on site',
-    'Usa scarpe adatte se scendi verso il fiume': 'Wear suitable shoes if you go down towards the river',
-    'Evita il letto del fiume in caso di piena o maltempo': 'Avoid the riverbed during floods or bad weather',
-    'Divieto permanente di balneazione': 'Permanent ban on bathing',
     'Località': 'Location',
     'San Lazzaro': 'San Lazzaro',
     'Il sito è a breve distanza dal centro di Fossombrone e dalla vecchia direttrice della Flaminia. È una tappa naturale nel territorio di Pesaro e Urbino, collegata alla valle del Metauro, ai rilievi verso la Cesana e agli itinerari verso la Gola del Furlo.': 'The site is a short distance from the centre of Fossombrone and the old Flaminia route. It is a natural stop in the Pesaro and Urbino area, connected to the Metauro valley, the hills towards Cesana and routes towards the Furlo Gorge.',
@@ -104,14 +99,7 @@ export const translations = {
 
 Object.assign(translations.en, {
   'Apri la mappa in Google Maps': 'Open the map in Google Maps',
-  'Mappa topografica indicativa dell’area delle Marmitte dei Giganti a San Lazzaro': 'Indicative topographic map of the Marmitte dei Giganti area in San Lazzaro',
-  'Vista dal Ponte dei Saltelli verso la valle e il fiume Metauro': 'View from Ponte dei Saltelli towards the valley and the Metauro river',
-  'Veduta delle Marmitte dei Giganti dal lato valle con canoa sul fiume Metauro': 'View of the Marmitte dei Giganti from the valley side with a canoe on the Metauro river',
-  'Vista verticale della forra delle Marmitte dei Giganti dal lato valle': 'Vertical view of the Marmitte dei Giganti gorge from the valley side',
-  "Ponte nell'area delle Marmitte dei Giganti con canoa sul fiume": 'Bridge in the Marmitte dei Giganti area with a canoe on the river',
-  'Panorama dal Ponte dei Saltelli verso il lato del Furlo': 'Panorama from Ponte dei Saltelli towards the Furlo side',
   'Il segnaposto indica l’area della forra a San Lazzaro. Seleziona la mappa per aprire il punto nel navigatore e orientarti rispetto al Ponte dei Saltelli e alla viabilità vicina.': 'The marker shows the gorge area in San Lazzaro. Select the map to open the location in your navigation app and see how it relates to Ponte dei Saltelli and the nearby roads.',
-  'Apri il segnaposto delle Marmitte dei Giganti in Google Maps': 'Open the Marmitte dei Giganti marker in Google Maps',
   'Marmitte dei Giganti di Fossombrone': 'Marmitte dei Giganti in Fossombrone',
   'Le Marmitte dei Giganti sono le grandi cavità circolari scavate dal fiume Metauro nella Forra di San Lazzaro, a Fossombrone, nelle Marche. Dal vicino Ponte dei Saltelli si osservano dall’alto la gola e le pareti calcaree modellate dall’acqua.': 'The Marmitte dei Giganti are large circular cavities carved by the Metauro river in San Lazzaro Gorge, in Fossombrone in Italy’s Marche region. From nearby Ponte dei Saltelli, you can look down over the gorge and its limestone walls shaped by water.',
   'La Forra di San Lazzaro: il canyon del Metauro a Fossombrone': 'San Lazzaro Gorge: the Metauro canyon near Fossombrone',
@@ -131,14 +119,10 @@ Object.assign(translations.en, {
   'Le Marmitte dei Giganti sono a San Lazzaro, frazione di Fossombrone, in provincia di Pesaro e Urbino. Qui il Metauro entra nella Forra di San Lazzaro, una gola calcarea lunga circa 500 metri. In alcuni tratti le pareti raggiungono i 30 metri d’altezza e le rive arrivano a distare appena un metro e mezzo.': 'The Marmitte dei Giganti are in San Lazzaro, a hamlet of Fossombrone in the province of Pesaro and Urbino. Here the Metauro enters San Lazzaro Gorge, a limestone gorge about 500 metres long. In places, the walls reach 30 metres high and the banks are just one and a half metres apart.',
   'È un luogo raccolto, fatto di roccia chiara, acqua e vegetazione di sponda. Le cavità levigate si osservano dall’alto, nei pressi del Ponte dei Saltelli, e dove l’accesso è consentito anche dai sentieri che scendono verso il fiume.': 'It is a compact landscape of pale rock, water and riverside vegetation. The smooth cavities can be seen from above near Ponte dei Saltelli and, where access is permitted, from paths leading down to the river.',
   'Le Marmitte dei Giganti sono il risultato di un lavoro lento e continuo. In questo tratto stretto della gola, l’acqua del Metauro e i sedimenti trasportati dalla corrente hanno scavato, levigato e arrotondato il calcare.': 'The Marmitte dei Giganti are the result of slow, continual work. In this narrow stretch of the gorge, the Metauro and the sediment it carries have carved, smoothed and rounded the limestone.',
-  'Il Ponte dei Saltelli attraversa la Forra di San Lazzaro ed è il punto più comodo per osservarla dall’alto. Il suo nome richiama i piccoli salti d’acqua che un tempo caratterizzavano questo tratto del Metauro.': 'Ponte dei Saltelli crosses San Lazzaro Gorge and is the easiest place to view it from above. Its name recalls the small cascades that once characterised this stretch of the Metauro.',
   'La forra è un ambiente fluviale: l’acqua può cambiare livello e le rocce bagnate sono scivolose. Per godersi il luogo in sicurezza servono attenzione e buon senso.': 'The gorge is a river environment: water levels can change and wet rocks are slippery. A little care and common sense will help you enjoy it safely.',
   'Il sito è poco fuori Fossombrone, vicino all’antica direttrice della Flaminia. Può essere una sosta durante un itinerario nella valle del Metauro, verso la Cesana o la Gola del Furlo.': 'The site lies just outside Fossombrone, near the ancient Flaminia route. It makes a good stop on an itinerary through the Metauro valley, towards Cesana or the Furlo Gorge.',
   'Uno sguardo ravvicinato alla forra, al Ponte dei Saltelli e al Metauro: roccia, acqua e pareti calcaree raccontano l’atmosfera di questo tratto di fiume.': 'A closer look at the gorge, Ponte dei Saltelli and the Metauro: rock, water and limestone walls capture the atmosphere of this stretch of river.',
-  'Il segnaposto indica l’area della forra a San Lazzaro. Apri la mappa nel navigatore per raggiungere il punto e capire dove si trova rispetto al Ponte dei Saltelli e alle strade vicine.': 'The marker shows the gorge area in San Lazzaro. Open it in your navigation app to reach the location and see how it relates to Ponte dei Saltelli and the nearby roads.',
   'Le Marmitte dei Giganti sono una delle tappe più particolari della valle del Metauro. Da qui è facile continuare verso Fossombrone, i borghi lungo il fiume o la Gola del Furlo. È una buona scelta per chi vuole trascorrere qualche ora nella natura delle Marche, tra una passeggiata breve, un po’ di geologia e il paesaggio dell’entroterra.': 'The Marmitte dei Giganti are one of the Metauro valley’s most distinctive stops. From here, it is easy to continue to Fossombrone, the villages along the river or the Furlo Gorge. It is a good choice for anyone who wants to spend a few hours in the Marche countryside, with a short walk, a little geology and the inland landscape.',
-  'Il punto di riferimento più semplice è il Ponte dei Saltelli, vicino a San Lazzaro di Fossombrone. Nella mappa del sito trovi il segnaposto da aprire direttamente nel navigatore.': 'The easiest reference point is Ponte dei Saltelli, near San Lazzaro di Fossombrone. The map on this site includes a marker you can open directly in your navigation app.',
-  'La visita è breve e panoramica: è ideale per chi ama natura, fotografia e geologia. Se scegli di scendere verso il fiume, indossa scarpe adatte e valuta sempre le condizioni dell’acqua e delle rocce.': 'The visit is short and scenic, ideal for anyone who enjoys nature, photography and geology. If you choose to head down to the river, wear suitable shoes and always assess the water and rock conditions.'
 });
 
 Object.assign(translations.en, {
@@ -161,9 +145,6 @@ Object.assign(translations.en, {
   'La via Flaminia attraversa il Furlo. Nel punto più stretto della gola si trova una galleria romana attribuita all’età di Vespasiano: un segno concreto del rapporto tra questo passaggio naturale e le vie storiche dell’Italia centrale.': 'The Via Flaminia crosses the Furlo. At the narrowest point of the gorge is a Roman tunnel attributed to the age of Vespasian, a tangible sign of the link between this natural passage and the historic routes of central Italy.',
   'Ingresso sud della galleria del Furlo': 'South entrance to the Furlo tunnel',
   'Furlo Tunnel South': 'Furlo Tunnel South',
-  'Approfondimenti storici e geografici': 'Historical and geographical background',
-  'Fossombrone su Wikipedia': 'Fossombrone on Wikipedia',
-  'Gola del Furlo su Wikipedia': 'Furlo Gorge on Wikipedia',
   'Fossombrone': 'Fossombrone',
   'Stemma sulla facciata della Corte Bassa, antica residenza ducale di Fossombrone': 'Coat of arms on the facade of Corte Bassa, Fossombrone’s former ducal residence',
   'Corte Bassa, Fossombrone': 'Corte Bassa, Fossombrone',
@@ -174,7 +155,6 @@ Object.assign(translations.en, {
   'Se hai più tempo, la Gola del Furlo è una tappa naturalistica da valutare per completare la giornata. Prima di partire, verifica itinerari, condizioni e servizi aggiornati.': 'If you have more time, Furlo Gorge is a nature stop to consider for completing your day. Before leaving, check current routes, conditions and services.',
   'Prima di partire': 'Before you go',
   'Il Comune di Fossombrone segnala un divieto permanente di balneazione nel fiume Metauro in località Marmitte dei Giganti. Per accessi, condizioni del fiume e regole sul posto, segui sempre la segnaletica e gli avvisi ufficiali.': 'The Municipality of Fossombrone reports a permanent ban on bathing in the Metauro river at the Marmitte dei Giganti. For access, river conditions and local rules, always follow on-site signs and official notices.',
-  'Leggi l’avviso del Comune': 'Read the municipal notice',
   'Per informazioni su aperture, eventi e servizi turistici, contatta il Punto IAT di Fossombrone.': 'For information about opening times, events and visitor services, contact Fossombrone’s tourist information office.',
   'Consulta il Punto IAT': 'Visit the tourist information office page',
   'Il luogo': 'The gorge',
@@ -184,4 +164,25 @@ Object.assign(translations.en, {
   'Nei dintorni': 'Nearby',
   'Domande frequenti': 'FAQs',
   'Seguici': 'Follow us'
+});
+
+Object.assign(translations.en, {
+  'Alle Marmitte dei Giganti è vietato fare il bagno': 'Swimming is banned at the Marmitte dei Giganti',
+  'A monte c’è la diga di San Lazzaro: quando si aprono le paratie, il livello del Metauro può salire molto, soprattutto nella gola, dove le pareti sono strette. Succede anche per lavori programmati, non solo con il maltempo. Per il «rischio elevato di annegamento» il Comune di Fossombrone ha vietato la balneazione in modo permanente (ordinanza n. 11 del 10 luglio 2025).': 'There is a dam just upstream, at San Lazzaro. When its gates open, the Metauro can rise sharply, especially in the gorge, where the walls are close together. This also happens during planned works, not only in bad weather. Because of the “high risk of drowning”, the Municipality of Fossombrone has permanently banned swimming here (order no. 11 of 10 July 2025).',
+  'Leggi l’avviso del Comune': 'Read the municipal notice (in Italian)',
+  'La forra vista dal fiume, tra pareti calcaree, vegetazione e acqua verde del Metauro.': 'The gorge from the river, with limestone walls, vegetation and the green water of the Metauro.',
+  'Il Metauro tra le pareti calcaree della forra, con il Ponte dei Saltelli sullo sfondo': 'The Metauro between the limestone walls of the gorge, with Ponte dei Saltelli in the background',
+  'Le pareti della forra viste dal fiume, con il sole tra gli alberi': 'The walls of the gorge from the river, with the sun between the trees',
+  'Il Ponte dei Saltelli attraversa la Forra di San Lazzaro ed è il punto più comodo per osservarla dall’alto. Il suo nome, di origine medievale, viene dalle cascatelle («saltelli») della forra.': 'Ponte dei Saltelli crosses San Lazzaro Gorge and is the easiest place to view it from above. Its medieval name comes from the small cascades (“saltelli”) in the gorge.',
+  'Distrutto nel 1944 e ricostruito nel 1946': 'Destroyed in 1944 and rebuilt in 1946',
+  'Il sentiero verso il fiume ha il fondo in terra: servono scarpe adatte e non è percorribile con passeggini o sedie a rotelle': 'The path to the river is unpaved: wear suitable shoes. It is not accessible with pushchairs or wheelchairs',
+  'Non entrare in acqua: il livello può salire anche senza maltempo': 'Stay out of the water: the level can rise even without bad weather',
+  'La forra vista dal fiume, con il Ponte dei Saltelli in alto tra le pareti': 'The gorge from the river, with Ponte dei Saltelli high between the walls',
+  'Il Ponte dei Saltelli visto dal basso, tra pareti di roccia stratificata': 'Ponte dei Saltelli from below, between walls of layered rock',
+  'In auto, dalla SS73bis esci a Fossombrone ovest e segui le indicazioni per Urbino. Al cartello San Lazzaro svolta a sinistra e prendi la strada Parrocchia San Venanzio, che attraversa il Ponte dei Saltelli. Il segnaposto è accanto al ponte.': 'By car, leave the SS73bis at Fossombrone ovest and follow signs for Urbino. Turn left at the San Lazzaro sign and take the road called Parrocchia San Venanzio, which crosses Ponte dei Saltelli. The marker is next to the bridge.',
+  'Apri in Google Maps': 'Open in Google Maps',
+  'Mappa di San Lazzaro: il segnaposto è accanto al Ponte dei Saltelli, sul Metauro, a valle della diga e poco a nord della SS73bis': 'Map of San Lazzaro: the marker is next to Ponte dei Saltelli, on the Metauro, downstream of the dam and just north of the SS73bis',
+  'Mappa: © OpenStreetMap contributors, dati con licenza ODbL (openstreetmap.org/copyright)': 'Map: © OpenStreetMap contributors, data under the ODbL licence (openstreetmap.org/copyright)',
+  'Il punto di riferimento è il Ponte dei Saltelli. In auto, dalla SS73bis esci a Fossombrone ovest, segui per Urbino e svolta a sinistra al cartello San Lazzaro. Dalla mappa del sito puoi aprire il segnaposto nel navigatore.': 'The reference point is Ponte dei Saltelli. By car, leave the SS73bis at Fossombrone ovest, follow signs for Urbino and turn left at the San Lazzaro sign. From the map on this site you can open the marker in your navigation app.',
+  'La visita è breve e panoramica: è ideale per chi ama natura, fotografia e geologia. Il sentiero che scende verso il fiume è in terra: servono scarpe adatte e non è percorribile con passeggini o sedie a rotelle. La balneazione è vietata.': 'The visit is short and scenic, ideal for anyone who enjoys nature, photography and geology. The path down to the river is unpaved: wear suitable shoes. It is not accessible with pushchairs or wheelchairs. Swimming is banned.'
 });

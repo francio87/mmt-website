@@ -60,6 +60,19 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+#main:focus {
+  outline: none;
+}
+
+/* Keep focused elements clear of the cookie banner. */
+html:has(.cookie-banner:not([hidden])) {
+  scroll-padding-bottom: 300px;
+}
+
+html:has(.cookie-banner:not([hidden])) body {
+  padding-bottom: 300px;
+}
+
 body.menu-open {
   overflow: hidden;
 }
@@ -467,6 +480,34 @@ h3 {
 
 .section {
   padding: clamp(56px, 7vw, 96px) clamp(18px, 4vw, 56px);
+}
+
+.safety {
+  padding: 30px clamp(18px, 4vw, 56px);
+  color: var(--color-white);
+  background: #8a2b1c;
+}
+
+.safety-inner {
+  width: min(var(--max), 100%);
+  margin-inline: auto;
+}
+
+.safety h2 {
+  margin-bottom: 12px;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+}
+
+.safety p {
+  max-width: 85ch;
+  margin-bottom: 10px;
+}
+
+.safety a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  font-weight: 800;
 }
 
 .intro,
@@ -915,54 +956,25 @@ h3 {
   max-width: 680px;
 }
 
+.map-copy .button {
+  margin-top: 8px;
+}
+
 .map-frame {
-  min-height: clamp(360px, 54vw, 560px);
-  overflow: hidden;
+  margin: 0;
+}
+
+.map-frame img {
+  width: 100%;
   border: 10px solid rgba(255, 249, 223, .92);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-soft);
-  background: var(--color-stone);
 }
 
-.google-map {
-  width: 100%;
-  height: 100%;
-  min-height: inherit;
-  background: linear-gradient(135deg, #efe4c6, #d9c47f);
-}
-
-.map-link {
-  position: relative;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  color: var(--color-white);
-  background: var(--color-stone);
-  text-align: center;
-  text-decoration: none;
-  font-weight: 850;
-}
-
-.map-link img {
-  width: 100%;
-  height: 100%;
-  min-height: inherit;
-  object-fit: cover;
-  transition: transform .35s ease;
-}
-
-.map-link:hover img,
-.map-link:focus-visible img {
-  transform: scale(1.025);
-}
-
-.google-map.is-error {
-  display: grid;
-  place-items: center;
-  padding: 24px;
-  text-align: center;
+.map-frame figcaption {
+  margin-top: 12px;
   color: var(--color-ink);
-  font-weight: 800;
+  font-size: .8rem;
 }
 
 .territory {
@@ -1038,16 +1050,6 @@ h3 {
 .territory a {
   color: inherit;
   text-underline-offset: 3px;
-}
-
-.territory-sources {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 4px 12px;
-  margin-top: 18px;
-  color: var(--color-muted);
-  font-size: .78rem;
 }
 
 .faq {
@@ -1195,7 +1197,7 @@ h3 {
   max-width: 760px;
   max-height: 80vh;
   overflow-y: auto;
-  padding: 20px;
+  padding: 16px 20px;
   border: 1px solid rgba(255, 249, 223, .2);
   border-radius: var(--radius-md);
   color: var(--color-white);
@@ -1204,7 +1206,7 @@ h3 {
 }
 
 .cookie-banner p {
-  margin-bottom: 14px;
+  margin-bottom: 10px;
   color: rgba(255, 249, 223, .82);
   font-size: .94rem;
   line-height: 1.5;
@@ -1242,10 +1244,6 @@ h3 {
   align-content: center;
   font-weight: 850;
   cursor: pointer;
-}
-
-.cookie-banner summary {
-  margin-top: 8px;
 }
 
 .cookie-banner label {
@@ -1376,6 +1374,7 @@ h3 {
     display: flex;
     flex-wrap: wrap;
     gap: 4px 14px;
+    max-height: none;
     padding: 10px 0 0;
     opacity: 1;
     visibility: visible;
@@ -1397,6 +1396,8 @@ h3 {
   .site-nav {
     position: fixed;
     inset: var(--header-height) 14px auto;
+    max-height: calc(100dvh - var(--header-height) - 14px);
+    overflow-y: auto;
     display: grid;
     gap: 4px;
     padding: 18px;
@@ -1425,6 +1426,16 @@ h3 {
   .site-nav a:hover,
   .site-nav a:focus-visible {
     background: rgba(147, 168, 78, .16);
+  }
+
+  .intro-figure {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .intro-figure img {
+    flex: 1;
+    height: auto;
   }
 
   .intro-figure figcaption {
