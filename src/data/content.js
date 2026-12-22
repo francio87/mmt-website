@@ -15,8 +15,8 @@ const it = {
   },
   story: {
     kicker: 'Roccia, acqua, tempo', title: 'Acqua, roccia e silenzio tra pareti scolpite',
-    paragraphs: ['Qui il paesaggio non si rivela tutto insieme. Prima si percepisce il rumore dell’acqua, poi il taglio verticale della gola, infine le superfici arrotondate che danno il nome al luogo. Le marmitte non sono semplici buche nella roccia: sono la traccia visibile di una corrente che ha lavorato sempre negli stessi punti.', 'Nei periodi di maggiore energia il fiume trasporta ghiaia e ciottoli. Quando questi materiali restano intrappolati in piccoli vortici, ruotano sul fondo e sulle pareti come abrasivi naturali. Così una concavità appena accennata può allargarsi, approfondirsi e diventare una cavità stabile.'],
-    facts: ['La forra di San Lazzaro si sviluppa per circa 500 metri.', 'Il substrato è formato da calcari compatti della Maiolica.', 'Le cavità maggiori raggiungono dimensioni dell’ordine di alcuni metri.'], alt: 'Le pareti della forra viste dal fiume, con il sole tra gli alberi'
+    paragraphs: ['Le marmitte sono cavità circolari scavate nella roccia dall’azione vorticosa dell’acqua e dei ciottoli trasportati dal fiume. Nella Forra di San Lazzaro il Metauro ha modellato queste forme nelle pareti e nel letto calcareo della gola.', 'Le cavità maggiori raggiungono dimensioni dell’ordine di alcuni metri.'],
+    alt: 'Le pareti della forra viste dal fiume, con il sole tra gli alberi'
   },
   geology: {
     kicker: 'Geologia', title: 'La forza dell’acqua, il tempo della roccia', description: 'Le Marmitte dei Giganti sono il risultato di un lavoro lento e continuo. In questo tratto stretto della gola, l’acqua del Metauro e i sedimenti trasportati dalla corrente hanno scavato, levigato e arrotondato il calcare.',
@@ -31,8 +31,8 @@ const it = {
     kicker: 'Come visitarlo', title: 'Prima di arrivare: cosa sapere',
     cards: [
       { label: 'Affaccio principale', title: 'Ponte dei Saltelli', text: 'Il Ponte dei Saltelli attraversa la Forra di San Lazzaro ed è il punto più comodo per osservarla dall’alto. Il suo nome viene dalle cascatelle («saltelli») del fiume.', facts: ['Origine antica, non documentata con certezza', 'Distrutto nel 1944 e ricostruito nel 1946', 'Affaccio sulle pareti calcaree e sulle cavità'] },
-      { label: 'Visita responsabile', title: 'Un ambiente naturale fragile', text: 'La forra è un ambiente fluviale: l’acqua può cambiare livello e le rocce bagnate sono scivolose. Per godersi il luogo in sicurezza servono attenzione e buon senso.', facts: ['Segui la segnaletica presente sul posto', 'Sentiero in terra: scarpe adatte, no passeggini o sedie a rotelle', 'L’acqua può salire all’improvviso: a monte c’è una diga', { text: 'Divieto permanente di balneazione', href: 'https://www.comune.fossombrone.ps.it/novita/n/notizia/divieto-permanente-di-balneazione-nel-fiume-metauro-in-loc-marmitte-dei-giganti-421?cHash=b37b6ba0ed8db64c988f476a7f09f9a8' }], wide: true },
-      { label: 'Località', title: 'San Lazzaro', text: 'Il sito è poco fuori Fossombrone, vicino all’antica direttrice della Flaminia. Può essere una sosta durante un itinerario nella valle del Metauro, verso la Cesana o la Gola del Furlo.', facts: ['Località: San Lazzaro', 'Comune: Fossombrone', 'Provincia: Pesaro e Urbino'] }
+      { label: 'Visita responsabile', title: 'Un ambiente naturale fragile', text: 'La forra è un ambiente fluviale: l’acqua può cambiare livello e le rocce bagnate sono scivolose. Per godersi il luogo in sicurezza servono attenzione e buon senso.', facts: ['Segui la segnaletica presente sul posto', 'Il sentiero è in terra: non è adatto a passeggini e sedie a rotelle', 'L’acqua può salire all’improvviso: a monte c’è una diga', { text: 'Divieto permanente di balneazione', href: 'https://www.comune.fossombrone.ps.it/novita/n/notizia/divieto-permanente-di-balneazione-nel-fiume-metauro-in-loc-marmitte-dei-giganti-421?cHash=b37b6ba0ed8db64c988f476a7f09f9a8' }], wide: true },
+      { label: 'Località', title: 'San Lazzaro', text: 'Il sito è poco fuori Fossombrone, vicino all’antica direttrice della Flaminia. Può essere una sosta durante un itinerario nella valle del Metauro, verso la Cesana o la Gola del Furlo.' }
     ]
   },
   gallery: {
@@ -61,13 +61,10 @@ const it = {
   faq: {
     kicker: 'Domande frequenti', title: 'Informazioni rapide per la visita',
     items: [
-      ['Dove si trovano le Marmitte dei Giganti?', 'Le Marmitte dei Giganti si trovano a San Lazzaro, frazione di Fossombrone, in provincia di Pesaro e Urbino. La forra si trova lungo il fiume Metauro, nelle Marche.'],
       ['Come si arriva alla Forra di San Lazzaro?', 'Il punto di riferimento è il Ponte dei Saltelli. In auto, dalla SS73bis esci a Fossombrone ovest, segui per Urbino e svolta a sinistra al cartello San Lazzaro. Dalla mappa del sito puoi aprire il segnaposto nel navigatore.'],
       ['Si vedono le Marmitte dal Ponte dei Saltelli?', 'Sì. Il Ponte dei Saltelli, conosciuto anche come Ponte di Diocleziano, è l’affaccio principale sulla Forra di San Lazzaro e sulle pareti calcaree scavate dal Metauro.'],
       ['Le Marmitte dei Giganti sono vicine alla Gola del Furlo?', 'Sì. Le Marmitte dei Giganti sono a Fossombrone, nella valle del Metauro, e si inseriscono bene in una giornata che comprende anche la Gola del Furlo o altri luoghi dell’entroterra marchigiano.'],
       ['Che tipo di escursione è consigliata?', 'La visita è breve e panoramica: è ideale per chi ama natura, fotografia e geologia. Il sentiero che scende verso il fiume è in terra: servono scarpe adatte e non è percorribile con passeggini o sedie a rotelle. La balneazione è vietata.'],
-      ['Che cosa sono le Marmitte dei Giganti?', 'Le marmitte sono cavità circolari scavate nella roccia dall’azione vorticosa dell’acqua e dei ciottoli trasportati dal fiume. Nella Forra di San Lazzaro il Metauro ha modellato queste forme nelle pareti e nel letto calcareo della gola.'],
-      ['Quanto è grande la Forra di San Lazzaro?', 'La forra si sviluppa per circa 500 metri. Le pareti calcaree raggiungono all’incirca 30 metri di altezza e, nel punto più stretto, la gola misura circa un metro e mezzo.'],
       ['Si possono visitare le Marmitte dei Giganti in canoa o kayak?', 'La forra può essere esplorata anche con escursioni in canoa o kayak organizzate da operatori e associazioni locali. Disponibilità, condizioni del fiume, requisiti e attrezzatura vanno verificati direttamente con l’organizzatore prima della visita.']
     ]
   },
