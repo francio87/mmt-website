@@ -233,7 +233,9 @@ for (const [lang, label] of [['it', 'Divieto permanente di balneazione'], ['en',
 test('map credits OpenStreetMap and has a visible Google Maps button', async ({ page }) => {
   await page.goto('/it/');
   await expect(page.locator('#mappa figcaption')).toContainText('© OpenStreetMap contributors, dati con licenza ODbL');
-  await expect(page.locator('#mappa').getByRole('link', { name: 'Apri in Google Maps' })).toHaveAttribute('href', /^https:\/\/www\.google\.com\/maps\//);
+  const button = page.locator('#mappa').getByRole('link', { name: 'Apri in Google Maps', exact: true });
+  await expect(button).toHaveAttribute('href', /^https:\/\/www\.google\.com\/maps\//);
+  await expect(page.locator('#mappa figure a')).toHaveAttribute('href', await button.getAttribute('href'));
   const map = page.locator('#mappa img');
   await map.scrollIntoViewIfNeeded();
   await expect.poll(() => map.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
