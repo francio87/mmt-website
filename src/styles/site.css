@@ -482,34 +482,6 @@ h3 {
   padding: clamp(56px, 7vw, 96px) clamp(18px, 4vw, 56px);
 }
 
-.safety {
-  padding: 30px clamp(18px, 4vw, 56px);
-  color: var(--color-white);
-  background: #8a2b1c;
-}
-
-.safety-inner {
-  width: min(var(--max), 100%);
-  margin-inline: auto;
-}
-
-.safety h2 {
-  margin-bottom: 12px;
-  font-size: clamp(1.8rem, 4vw, 2.6rem);
-}
-
-.safety p {
-  max-width: 85ch;
-  margin-bottom: 10px;
-}
-
-.safety a {
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-  font-weight: 800;
-}
-
 .intro,
 .visit,
 .social {

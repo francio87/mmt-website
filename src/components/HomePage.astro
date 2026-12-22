@@ -8,7 +8,6 @@ import CookieConsent from './CookieConsent.astro';
 import NavigationEnhancements from './NavigationEnhancements.astro';
 import RevealEnhancements from './RevealEnhancements.astro';
 import Hero from './sections/Hero.astro';
-import Safety from './sections/Safety.astro';
 import Intro from './sections/Intro.astro';
 import Story from './sections/Story.astro';
 import Geology from './sections/Geology.astro';
@@ -33,7 +32,6 @@ const lightboxItems = content.gallery.items.map((item, index) => ({ src: lightbo
   <Header lang={lang} nav={content.nav} />
   <main id="main" tabindex="-1">
     <Hero content={content.hero} />
-    <Safety content={content.safety} />
     <Intro content={content.intro} />
     <Story content={content.story} />
     <Geology content={content.geology} />

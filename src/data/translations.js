@@ -167,16 +167,14 @@ Object.assign(translations.en, {
 });
 
 Object.assign(translations.en, {
-  'Alle Marmitte dei Giganti è vietato fare il bagno': 'Swimming is banned at the Marmitte dei Giganti',
-  'A monte c’è la diga di San Lazzaro: quando si aprono le paratie, il livello del Metauro può salire molto, soprattutto nella gola, dove le pareti sono strette. Succede anche per lavori programmati, non solo con il maltempo. Per il «rischio elevato di annegamento» il Comune di Fossombrone ha vietato la balneazione in modo permanente (ordinanza n. 11 del 10 luglio 2025).': 'There is a dam just upstream, at San Lazzaro. When its gates open, the Metauro can rise sharply, especially in the gorge, where the walls are close together. This also happens during planned works, not only in bad weather. Because of the “high risk of drowning”, the Municipality of Fossombrone has permanently banned swimming here (order no. 11 of 10 July 2025).',
-  'Leggi l’avviso del Comune': 'Read the municipal notice (in Italian)',
   'La forra vista dal fiume, tra pareti calcaree, vegetazione e acqua verde del Metauro.': 'The gorge from the river, with limestone walls, vegetation and the green water of the Metauro.',
   'Il Metauro tra le pareti calcaree della forra, con il Ponte dei Saltelli sullo sfondo': 'The Metauro between the limestone walls of the gorge, with Ponte dei Saltelli in the background',
   'Le pareti della forra viste dal fiume, con il sole tra gli alberi': 'The walls of the gorge from the river, with the sun between the trees',
   'Il Ponte dei Saltelli attraversa la Forra di San Lazzaro ed è il punto più comodo per osservarla dall’alto. Il suo nome, di origine medievale, viene dalle cascatelle («saltelli») della forra.': 'Ponte dei Saltelli crosses San Lazzaro Gorge and is the easiest place to view it from above. Its medieval name comes from the small cascades (“saltelli”) in the gorge.',
   'Distrutto nel 1944 e ricostruito nel 1946': 'Destroyed in 1944 and rebuilt in 1946',
   'Il sentiero verso il fiume ha il fondo in terra: servono scarpe adatte e non è percorribile con passeggini o sedie a rotelle': 'The path to the river is unpaved: wear suitable shoes. It is not accessible with pushchairs or wheelchairs',
-  'Non entrare in acqua: il livello può salire anche senza maltempo': 'Stay out of the water: the level can rise even without bad weather',
+  'Non entrare in acqua: a monte c’è una diga e il livello può salire anche senza maltempo': 'Stay out of the water: there is a dam upstream and the level can rise even without bad weather',
+  'Divieto permanente di balneazione': 'Permanent ban on swimming',
   'La forra vista dal fiume, con il Ponte dei Saltelli in alto tra le pareti': 'The gorge from the river, with Ponte dei Saltelli high between the walls',
   'Il Ponte dei Saltelli visto dal basso, tra pareti di roccia stratificata': 'Ponte dei Saltelli from below, between walls of layered rock',
   'In auto, dalla SS73bis esci a Fossombrone ovest e segui le indicazioni per Urbino. Al cartello San Lazzaro svolta a sinistra e prendi la strada Parrocchia San Venanzio, che attraversa il Ponte dei Saltelli. Il segnaposto è accanto al ponte.': 'By car, leave the SS73bis at Fossombrone ovest and follow signs for Urbino. Turn left at the San Lazzaro sign and take the road called Parrocchia San Venanzio, which crosses Ponte dei Saltelli. The marker is next to the bridge.',

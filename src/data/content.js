@@ -8,11 +8,6 @@ const it = {
     lead: 'A San Lazzaro, vicino a Fossombrone, il fiume Metauro ha scavato nella roccia calcarea grandi cavità tondeggianti: sono le Marmitte dei Giganti. Dal vicino Ponte dei Saltelli si guarda dall’alto la Forra di San Lazzaro, tra acqua, pareti chiare e vegetazione.',
     primary: 'Scopri il luogo', secondary: 'Guarda le immagini', credit: 'Foto: Davide Tonelli'
   },
-  safety: {
-    title: 'Alle Marmitte dei Giganti è vietato fare il bagno',
-    text: 'A monte c’è la diga di San Lazzaro: quando si aprono le paratie, il livello del Metauro può salire molto, soprattutto nella gola, dove le pareti sono strette. Succede anche per lavori programmati, non solo con il maltempo. Per il «rischio elevato di annegamento» il Comune di Fossombrone ha vietato la balneazione in modo permanente (ordinanza n. 11 del 10 luglio 2025).',
-    linkLabel: 'Leggi l’avviso del Comune', href: 'https://www.comune.fossombrone.ps.it/novita/n/notizia/divieto-permanente-di-balneazione-nel-fiume-metauro-in-loc-marmitte-dei-giganti-421?cHash=b37b6ba0ed8db64c988f476a7f09f9a8'
-  },
   intro: {
     kicker: 'Dove si trovano', title: 'La Forra di San Lazzaro: il canyon del Metauro a Fossombrone',
     paragraphs: ['Le Marmitte dei Giganti sono a San Lazzaro, frazione di Fossombrone, in provincia di Pesaro e Urbino. Qui il Metauro entra nella Forra di San Lazzaro, una gola calcarea lunga circa 500 metri. In alcuni tratti le pareti raggiungono i 30 metri d’altezza e le rive arrivano a distare appena un metro e mezzo.', 'È un luogo raccolto, fatto di roccia chiara, acqua e vegetazione di sponda. Le cavità levigate si osservano dall’alto, nei pressi del Ponte dei Saltelli, e dove l’accesso è consentito anche dai sentieri che scendono verso il fiume.'],
@@ -36,7 +31,7 @@ const it = {
     kicker: 'Come visitarlo', title: 'Prima di arrivare: cosa sapere',
     cards: [
       { label: 'Affaccio principale', title: 'Ponte dei Saltelli', text: 'Il Ponte dei Saltelli attraversa la Forra di San Lazzaro ed è il punto più comodo per osservarla dall’alto. Il suo nome, di origine medievale, viene dalle cascatelle («saltelli») della forra.', facts: ['Origine antica, non documentata con certezza', 'Distrutto nel 1944 e ricostruito nel 1946', 'Affaccio sulle pareti calcaree e sulle cavità'] },
-      { label: 'Visita responsabile', title: 'Un ambiente naturale fragile', text: 'La forra è un ambiente fluviale: l’acqua può cambiare livello e le rocce bagnate sono scivolose. Per godersi il luogo in sicurezza servono attenzione e buon senso.', facts: ['Segui la segnaletica presente sul posto', 'Il sentiero verso il fiume ha il fondo in terra: servono scarpe adatte e non è percorribile con passeggini o sedie a rotelle', 'Non entrare in acqua: il livello può salire anche senza maltempo'], wide: true },
+      { label: 'Visita responsabile', title: 'Un ambiente naturale fragile', text: 'La forra è un ambiente fluviale: l’acqua può cambiare livello e le rocce bagnate sono scivolose. Per godersi il luogo in sicurezza servono attenzione e buon senso.', facts: ['Segui la segnaletica presente sul posto', 'Il sentiero verso il fiume ha il fondo in terra: servono scarpe adatte e non è percorribile con passeggini o sedie a rotelle', 'Non entrare in acqua: a monte c’è una diga e il livello può salire anche senza maltempo', { text: 'Divieto permanente di balneazione', href: 'https://www.comune.fossombrone.ps.it/novita/n/notizia/divieto-permanente-di-balneazione-nel-fiume-metauro-in-loc-marmitte-dei-giganti-421?cHash=b37b6ba0ed8db64c988f476a7f09f9a8' }], wide: true },
       { label: 'Località', title: 'San Lazzaro', text: 'Il sito è poco fuori Fossombrone, vicino all’antica direttrice della Flaminia. Può essere una sosta durante un itinerario nella valle del Metauro, verso la Cesana o la Gola del Furlo.', facts: ['Località: San Lazzaro', 'Comune: Fossombrone', 'Provincia: Pesaro e Urbino'] }
     ]
   },

@@ -223,12 +223,10 @@ test('expanded cookie banner fits a mobile screen without covering it', async ({
   expect(height).toBeLessThanOrEqual(844 * 0.8);
 });
 
-for (const [lang, title] of [['it', 'Alle Marmitte dei Giganti è vietato fare il bagno'], ['en', 'Swimming is banned at the Marmitte dei Giganti']]) {
-  test(`${lang} safety notice comes right after the hero and links to the municipality`, async ({ page }) => {
+for (const [lang, label] of [['it', 'Divieto permanente di balneazione'], ['en', 'Permanent ban on swimming']]) {
+  test(`${lang} visit section links the swimming ban to the municipality`, async ({ page }) => {
     await page.goto(`/${lang}/`);
-    const notice = page.locator('.hero + .safety');
-    await expect(notice.getByRole('heading', { name: title })).toBeVisible();
-    await expect(notice.getByRole('link')).toHaveAttribute('href', /^https:\/\/www\.comune\.fossombrone\.ps\.it\//);
+    await expect(page.locator('#visita').getByRole('link', { name: label })).toHaveAttribute('href', /^https:\/\/www\.comune\.fossombrone\.ps\.it\//);
   });
 }
 
