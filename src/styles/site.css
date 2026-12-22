@@ -186,7 +186,29 @@ a {
 }
 
 .brand-text {
-  font-size: .98rem;
+  font-size: clamp(.8rem, 3.4vw, .98rem);
+  white-space: nowrap;
+}
+
+/* Keep the site name on one line next to the language and menu buttons. */
+@media (max-width: 419px) {
+  .site-header {
+    gap: 10px;
+  }
+
+  .brand {
+    gap: 8px;
+  }
+
+  .brand-mark {
+    width: 40px;
+    height: 40px;
+  }
+
+  .brand-mark svg {
+    width: 26px;
+    height: 26px;
+  }
 }
 
 .site-nav {
@@ -611,6 +633,11 @@ h3 {
   align-items: center;
 }
 
+/* Single column: text first, so two photos are not stacked back to back. */
+.story-media {
+  order: 1;
+}
+
 .story-media img {
   width: 100%;
   border-radius: var(--radius-lg);
@@ -775,7 +802,7 @@ h3 {
   display: grid;
   gap: 10px;
   padding: 18px 0 0;
-  margin: auto 0 0;
+  margin: 0;
   border-top: 1px solid rgba(111, 127, 54, .18);
   list-style: none;
 }
@@ -920,7 +947,8 @@ h3 {
   font-weight: 800;
 }
 
-.lightbox-close {
+.lightbox-close,
+.lightbox-nav {
   position: fixed;
   top: clamp(18px, 3vw, 34px);
   right: clamp(18px, 3vw, 34px);
@@ -937,6 +965,23 @@ h3 {
   cursor: pointer;
   font-size: 2rem;
   line-height: 1;
+}
+
+.lightbox-nav {
+  top: 50%;
+  width: 52px;
+  height: 52px;
+  transform: translateY(-50%);
+  font-size: 2.4rem;
+}
+
+.lightbox-prev {
+  right: auto;
+  left: clamp(10px, 3vw, 34px);
+}
+
+.lightbox-next {
+  right: clamp(10px, 3vw, 34px);
 }
 
 .map-section {
@@ -1053,6 +1098,7 @@ h3 {
 .faq-list {
   display: grid;
   gap: 14px;
+  max-width: 780px;
 }
 
 .faq-item {
@@ -1063,13 +1109,49 @@ h3 {
   box-shadow: 0 16px 44px rgba(20, 33, 28, .06);
 }
 
+.faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 44px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: "+";
+  flex: none;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(111, 127, 54, .38);
+  border-radius: 50%;
+  color: var(--color-deep);
+  font-size: 1.4rem;
+  font-weight: 600;
+  line-height: 1;
+  transition: transform .2s ease;
+}
+
+.faq-item[open] summary::after {
+  transform: rotate(45deg);
+}
+
 .faq-item h3 {
-  margin-bottom: 12px;
-  font-size: clamp(1.45rem, 2.5vw, 2rem);
+  margin: 0;
+  font-size: clamp(1.3rem, 2.2vw, 1.7rem);
 }
 
 .faq-item p {
-  margin-bottom: 0;
+  max-width: 65ch;
+  margin: 14px 0 0;
 }
 
 .social {
@@ -1479,6 +1561,10 @@ h3 {
     grid-template-columns: minmax(300px, .9fr) minmax(0, 1.1fr);
   }
 
+  .story-media {
+    order: 0;
+  }
+
   .geology-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -1493,14 +1579,6 @@ h3 {
 
   .gallery-item.wide {
     grid-column: span 2;
-  }
-
-  .faq-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .faq-item:first-child {
-    grid-column: 1 / -1;
   }
 
   .site-footer-inner {
@@ -1556,7 +1634,7 @@ h3 {
     animation-iteration-count: 1 !important;
   }
 
-  .reveal {
+  .js .reveal {
     opacity: 1;
     transform: none;
   }

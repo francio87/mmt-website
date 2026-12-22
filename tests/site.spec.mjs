@@ -282,3 +282,33 @@ test('first-visit cookie banner is compact, reached first and never hides the fo
   await banner(page).getByRole('button', { name: 'Rifiuta' }).click();
   await expect(page.locator('#main')).toBeFocused();
 });
+
+test('gallery arrows and keyboard move between photos and wrap around', async ({ page }) => {
+  await page.goto('/it/');
+  await banner(page).getByRole('button', { name: 'Chiudi' }).click();
+  const total = await page.locator('[data-lightbox-index]').count();
+  await page.locator('[data-lightbox-index="0"]').click();
+  const caption = page.locator('[data-gallery-caption]');
+  const first = await caption.textContent();
+  await page.getByRole('button', { name: 'Immagine successiva' }).click();
+  await expect(caption).not.toHaveText(first);
+  for (let i = 1; i < total; i += 1) await page.keyboard.press('ArrowRight');
+  await expect(caption).toHaveText(first);
+  await page.getByRole('button', { name: 'Immagine precedente' }).click();
+  await expect(caption).not.toHaveText(first);
+});
+
+test('answers open on demand', async ({ page }) => {
+  await page.goto('/it/');
+  const item = page.locator('.faq-item').first();
+  await expect(item.locator('p')).toBeHidden();
+  await item.locator('summary').press('Enter');
+  await expect(item.locator('p')).toBeVisible();
+});
+
+test('reduced motion shows every section without scrolling', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/it/');
+  await expect(page.locator('html')).toHaveClass(/js/);
+  await expect(page.locator('.reveal').last()).toHaveCSS('opacity', '1');
+});
