@@ -312,3 +312,10 @@ test('reduced motion shows every section without scrolling', async ({ page }) =>
   await expect(page.locator('html')).toHaveClass(/js/);
   await expect(page.locator('.reveal').last()).toHaveCSS('opacity', '1');
 });
+
+test('titles, answers and footer share the same left edge on desktop', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/it/');
+  const lefts = await page.locator('#faq-title, .faq-item, #visita-title, #mappa-title, .site-footer p').evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().left)));
+  expect(new Set(lefts).size).toBe(1);
+});

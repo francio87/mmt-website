@@ -32,7 +32,7 @@
   --radius-md: 22px;
   --radius-sm: 14px;
   --max: 1180px;
-  --header-height: 76px;
+  --header-height: 80px;
   --font-body: "Manrope", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   font-family: var(--font-body);
@@ -47,7 +47,7 @@ html {
   overflow-x: hidden;
   overflow-x: clip;
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--header-height) + 8px);
+  scroll-padding-top: var(--header-height);
 }
 
 body {
@@ -190,8 +190,13 @@ a {
   white-space: nowrap;
 }
 
-/* Keep the site name on one line next to the language and menu buttons. */
+/* Keep the site name and the hero label on one line on phones. */
 @media (max-width: 419px) {
+  .hero p.eyebrow {
+    font-size: .72rem;
+    letter-spacing: .1em;
+  }
+
   .site-header {
     gap: 10px;
   }
@@ -370,7 +375,7 @@ a {
 }
 
 /* "main" outranks the section paragraph rules, so every label has one size and color. */
-main p.eyebrow,
+main .section p.eyebrow,
 main p.section-kicker {
   font-size: .82rem;
 }
@@ -662,7 +667,8 @@ h3 {
 /* These sections carry their own padding: widen them so their content lines up with the others. */
 .story,
 .map-section,
-.social {
+.social,
+.site-footer-inner {
   width: min(calc(var(--max) + 2 * clamp(18px, 4vw, 56px)), 100%);
 }
 
@@ -1072,7 +1078,6 @@ h3 {
 .faq-list {
   display: grid;
   gap: 14px;
-  max-width: 780px;
 }
 
 .faq-item {
@@ -1448,7 +1453,7 @@ h3 {
     padding: 18px;
     border-radius: var(--radius-md);
     color: var(--color-ink);
-    background: rgba(251, 244, 216, .97);
+    background: #fbf4d8;
     box-shadow: var(--shadow-soft);
     transform: translateY(-16px);
     opacity: 0;
@@ -1460,6 +1465,10 @@ h3 {
     transform: translateY(0);
     opacity: 1;
     visibility: visible;
+  }
+
+  .site-nav a::after {
+    display: none;
   }
 
   .site-nav a {
@@ -1595,6 +1604,22 @@ h3 {
 
   .gallery-item.tall {
     min-height: 736px;
+  }
+}
+
+/* Phones held sideways: keep title and text on the first screen. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .hero {
+    padding-top: calc(var(--header-height) + 12px);
+    padding-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.6rem, 15vh, 4rem);
+  }
+
+  .hero .hero-lead {
+    font-size: 1rem;
   }
 }
 
