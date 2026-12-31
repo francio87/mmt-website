@@ -6,5 +6,6 @@
     ":maintainLockFilesWeekly"
   ],
   "timezone": "Europe/Rome",
-  "dependencyDashboardApproval": false
+  "dependencyDashboardApproval": false,
+  "rebaseWhen": "behind-base-branch"
 }

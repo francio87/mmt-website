@@ -1,0 +1,41 @@
+name: Close superseded lock file PR
+
+# Renovate closes its superseded PRs by itself, except lock file maintenance: its cleanup skips that branch.
+# Same check Renovate does: rebuild the lock file from master; if nothing changes, the PR has nothing to add.
+on:
+  push:
+    branches: [master]
+    paths: [package.json, package-lock.json]
+
+permissions:
+  # write is needed to delete the PR branch.
+  contents: write
+  # write is needed to close the PR.
+  pull-requests: write
+
+jobs:
+  close:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+
+      - name: Close the PR if master is already up to date
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          pr=$(gh pr list --head renovate/lock-file-maintenance --author app/renovate --state open --json number -q '.[0].number // empty')
+          if [ -z "$pr" ]; then
+            echo "No open lock file PR."
+            exit 0
+          fi
+          rm package-lock.json
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+          if git diff --quiet package-lock.json; then
+            gh pr close "$pr" --delete-branch --comment "Superseded: the lock file on master is already up to date ($GITHUB_SHA)."
+          else
+            echo "Updates still available: Renovate will rebase #$pr."
+          fi
